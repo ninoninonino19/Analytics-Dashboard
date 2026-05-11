@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Analytics Dashboard - Track expenses and visualize spending">
+    <title>Analytics Dashboard | Personal Finance Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js loads first -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body data-theme="light">
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>Analytics Dashboard</h1>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <p class="subtitle">Track your expenses and visualize spending patterns</p>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="summary-info">
+                    <span class="summary-label">Total Expenses</span>
+                    <span id="totalExpenses" class="summary-value">$0</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-chart-simple"></i>
+                </div>
+                <div class="summary-info">
+                    <span class="summary-label">Average Expense</span>
+                    <span id="averageExpense" class="summary-value">$0</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-calendar-week"></i>
+                </div>
+                <div class="summary-info">
+                    <span class="summary-label">This Month</span>
+                    <span id="monthlyTotal" class="summary-value">$0</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-receipt"></i>
+                </div>
+                <div class="summary-info">
+                    <span class="summary-label">Total Transactions</span>
+                    <span id="transactionCount" class="summary-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-card">
+                <h3><i class="fas fa-chart-pie"></i> Spending by Category</h3>
+                <canvas id="pieChart" width="400" height="400"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3><i class="fas fa-chart-line"></i> Spending Trend</h3>
+                <canvas id="lineChart" width="400" height="400"></canvas>
+            </div>
+        </div>
+
+        <!-- Add Transaction Form -->
+        <div class="add-transaction-section">
+            <h3><i class="fas fa-plus-circle"></i> Add New Transaction</h3>
+            <div class="transaction-form">
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="descInput" placeholder="e.g., Groceries, Coffee" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label>Amount ($)</label>
+                    <input type="number" id="amountInput" placeholder="0.00" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="categorySelect">
+                        <option value="Food">🍔 Food</option>
+                        <option value="Transport">🚗 Transport</option>
+                        <option value="Entertainment">🎬 Entertainment</option>
+                        <option value="Shopping">🛍️ Shopping</option>
+                        <option value="Bills">📄 Bills</option>
+                        <option value="Other">📌 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="dateInput">
+                </div>
+                <button id="addTransactionBtn" class="add-btn">
+                    <i class="fas fa-plus"></i> Add Transaction
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter & Transactions List -->
+        <div class="transactions-section">
+            <div class="transactions-header">
+                <h3><i class="fas fa-list"></i> Transaction History</h3>
+                <div class="filter-controls">
+                    <select id="filterCategory">
+                        <option value="all">All Categories</option>
+                        <option value="Food">🍔 Food</option>
+                        <option value="Transport">🚗 Transport</option>
+                        <option value="Entertainment">🎬 Entertainment</option>
+                        <option value="Shopping">🛍️ Shopping</option>
+                        <option value="Bills">📄 Bills</option>
+                        <option value="Other">📌 Other</option>
+                    </select>
+                    <input type="month" id="filterMonth" placeholder="Filter by month">
+                    <button id="clearFiltersBtn" class="clear-filters-btn">
+                        <i class="fas fa-undo-alt"></i> Clear
+                    </button>
+                </div>
+            </div>
+
+            <div id="transactionsList" class="transactions-list">
+                <div class="empty-state">
+                    <i class="fas fa-wallet"></i>
+                    <p>No transactions yet. Add your first expense above!</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Data stored locally in your browser — private and persistent</p>
+        </footer>
+    </div>
+
+    <!-- Script loads after HTML and Chart.js -->
+    <script src="script.js"></script>
+</body>
+</html>
